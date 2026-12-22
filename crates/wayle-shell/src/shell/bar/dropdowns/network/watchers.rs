@@ -6,6 +6,7 @@ use wayle_config::ConfigService;
 use wayle_network::NetworkService;
 use wayle_widgets::{watch, watch_cancellable};
 
+use crate::shell::helpers::rem::rem_changes;
 use super::{NetworkDropdown, messages::NetworkDropdownCmd};
 
 pub(super) fn spawn(
@@ -14,7 +15,7 @@ pub(super) fn spawn(
     network: &Arc<NetworkService>,
 ) {
     let scale = config.config().styling.scale.clone();
-    watch!(sender, [scale.watch()], |out| {
+    watch!(sender, [scale.watch(), rem_changes()], |out| {
         let _ = out.send(NetworkDropdownCmd::ScaleChanged(scale.get().value()));
     });
 

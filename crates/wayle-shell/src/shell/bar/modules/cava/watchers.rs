@@ -12,6 +12,7 @@ use wayle_wallpaper::WallpaperService;
 use wayle_widgets::{watch, watch_cancellable, watchers::changes_stream};
 
 use super::{CavaCmd, CavaModule};
+use crate::shell::helpers::rem::rem_changes;
 
 pub(super) fn spawn_frame_watcher(
     sender: &ComponentSender<CavaModule>,
@@ -66,6 +67,7 @@ pub(super) fn spawn_config_watchers(
             changes_stream(&border_show),
             changes_stream(&border_color),
             changes_stream(&scale),
+            rem_changes().skip(1),
             changes_stream(&theme),
             changes_stream(&palette),
             extraction_stream

@@ -73,12 +73,9 @@ pub fn theme_css(
     --cfg-font-mono: "{font_mono}";
 
     --global-scale: {global_scale};
+    --global-text-scale: {global_text_scale};
+    --global-icon-scale: {global_icon_scale};
     --bar-scale: {bar_scale};
-    --bar-btn-icon-scale: {btn_icon_scale};
-    --bar-btn-icon-padding-scale: {btn_icon_padding_scale};
-    --bar-btn-label-scale: {btn_label_scale};
-    --bar-btn-label-padding-scale: {btn_label_padding_scale};
-    --bar-btn-gap-scale: {btn_gap_scale};
 
     --cfg-rounding-element: {rounding_element};
     --cfg-rounding-container: {rounding_container};
@@ -100,12 +97,9 @@ pub fn theme_css(
         font_sans = general.font_sans.get(),
         font_mono = general.font_mono.get(),
         global_scale = styling.scale.get(),
+        global_text_scale = styling.text_scale.get(),
+        global_icon_scale = styling.icon_scale.get(),
         bar_scale = bar.scale.get(),
-        btn_icon_scale = bar.button_icon_size.get(),
-        btn_icon_padding_scale = bar.button_icon_padding.get(),
-        btn_label_scale = bar.button_label_size.get(),
-        btn_label_padding_scale = bar.button_label_padding.get(),
-        btn_gap_scale = bar.button_gap.get(),
         rounding_element = global.element,
         rounding_container = global.container,
         bar_rounding_element = bar_values.element,

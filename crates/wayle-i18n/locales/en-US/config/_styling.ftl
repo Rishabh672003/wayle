@@ -5,6 +5,15 @@
 settings-styling-scale = Scale
     .description = Scale multiplier for dropdowns, popovers, and dialogs
 
+settings-styling-text-scale = Text Scale
+    .description = Text size multiplier for dropdowns, popovers, and dialogs. Applies on top of Scale
+
+settings-styling-icon-scale = Icon Scale
+    .description = Icon size multiplier for dropdowns, popovers, and dialogs. Applies on top of Scale
+
+settings-styling-system-text-scaling = System Text Scaling
+    .description = Follow the system font size and text scaling factor, or ignore them
+
 settings-styling-rounding = Rounding
     .description = Corner rounding for dropdowns, popovers, and dialogs
 
@@ -156,6 +165,10 @@ enum-font-weight-class-normal = Normal
 enum-font-weight-class-medium = Medium
 enum-font-weight-class-semibold = Semibold
 enum-font-weight-class-bold = Bold
+
+## SystemTextScaling variants
+enum-system-text-scaling-follow = Follow system
+enum-system-text-scaling-ignore = Ignore system
 
 ## RoundingLevel variants
 enum-rounding-level-none = None

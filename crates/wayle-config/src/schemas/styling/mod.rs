@@ -6,7 +6,7 @@ use schemars::schema_for;
 pub use types::{
     ColorValue, CssToken, FontWeightClass, GapClass, HexColor, IconSizeClass, InvalidCssToken,
     InvalidHexColor, MatugenScheme, NormalizedF64, PaddingClass, Percentage, PywalContrast,
-    RadiusClass, RoundingLevel, ScaleFactor, SignedNormalizedF64, Spacing, TextSizeClass,
+    RadiusClass, RoundingLevel, ScaleFactor, SignedNormalizedF64, Spacing, SystemTextScaling,
     ThemeEntry, ThemeProvider, ThresholdColors, ThresholdEntry, WallustBackend, WallustColorspace,
     WallustPalette, evaluate_thresholds,
 };
@@ -24,6 +24,21 @@ pub struct StylingConfig {
     /// Scale multiplier for dropdowns, popovers, and dialogs.
     #[default(ScaleFactor::new(1.01))]
     pub scale: ConfigProperty<ScaleFactor>,
+
+    /// Text size multiplier for dropdowns, popovers, and dialogs. Applies on top of `scale`.
+    #[serde(rename = "text-scale")]
+    #[default(ScaleFactor::new(1.0))]
+    pub text_scale: ConfigProperty<ScaleFactor>,
+
+    /// Icon size multiplier for dropdowns, popovers, and dialogs. Applies on top of `scale`.
+    #[serde(rename = "icon-scale")]
+    #[default(ScaleFactor::new(1.0))]
+    pub icon_scale: ConfigProperty<ScaleFactor>,
+
+    /// Follow the system font size and text scaling factor, or ignore them.
+    #[serde(rename = "system-text-scaling")]
+    #[default(SystemTextScaling::default())]
+    pub system_text_scaling: ConfigProperty<SystemTextScaling>,
 
     /// Corner rounding for dropdowns, popovers, and dialogs.
     #[default(RoundingLevel::default())]

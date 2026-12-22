@@ -6,6 +6,7 @@ use wayle_weather::WeatherService;
 use wayle_widgets::watch;
 
 use super::{DailyForecast, messages::DailyForecastCmd};
+use crate::shell::helpers::rem::rem_changes;
 
 pub(super) fn spawn(
     sender: &ComponentSender<DailyForecast>,
@@ -21,7 +22,8 @@ pub(super) fn spawn(
         [
             weather_prop.watch(),
             units_config.watch(),
-            scale_config.watch()
+            scale_config.watch(),
+            rem_changes()
         ],
         |out| {
             let _ = out.send(DailyForecastCmd::WeatherChanged);

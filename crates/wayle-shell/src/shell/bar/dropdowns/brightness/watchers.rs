@@ -6,6 +6,7 @@ use wayle_brightness::{BacklightDevice, BrightnessService};
 use wayle_config::ConfigService;
 use wayle_widgets::{watch, watch_cancellable_throttled};
 
+use crate::shell::helpers::rem::rem_changes;
 use super::{BrightnessDropdown, messages::BrightnessDropdownCmd};
 
 const BRIGHTNESS_THROTTLE: Duration = Duration::from_millis(30);
@@ -21,7 +22,7 @@ pub(super) fn spawn_top_level(
     });
 
     let scale = config.config().styling.scale.clone();
-    watch!(sender, [scale.watch()], |out| {
+    watch!(sender, [scale.watch(), rem_changes()], |out| {
         let _ = out.send(BrightnessDropdownCmd::ScaleChanged(scale.get().value()));
     });
 }

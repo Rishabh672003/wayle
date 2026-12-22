@@ -14,6 +14,12 @@ settings-modules-systray-internal-padding = Marge intérieure des extrémités
 settings-modules-systray-blacklist = Liste noire
     .description = Motifs glob pour les éléments de la zone de notification à masquer
 
+settings-modules-systray-priority = Priorité
+    .description = Motifs glob qui fixent l'ordre des éléments de la zone de notification
+
+settings-modules-systray-reverse-order = Ordre inversé
+    .description = Disposer les éléments de droite à gauche, les nouveaux éléments apparaissent à gauche
+
 settings-modules-systray-overrides = Remplacements
     .description = Remplacements personnalisés d'icônes et de couleurs pour les éléments de la zone de notification
 

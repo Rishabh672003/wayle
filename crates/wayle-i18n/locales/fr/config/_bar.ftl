@@ -8,6 +8,12 @@ settings-bar-layout = Disposition
 settings-bar-scale = Échelle
     .description = Multiplicateur d'échelle de la barre pour l'espacement, les arrondis et autres éléments
 
+settings-bar-text-scale = Échelle du texte
+    .description = Multiplicateur de taille pour tout le texte de la barre. S'applique en plus de l'échelle
+
+settings-bar-icon-scale = Échelle des icônes
+    .description = Multiplicateur de taille pour toutes les icônes de la barre. S'applique en plus de l'échelle
+
 settings-bar-inset-edge = Retrait du bord
     .description = Espace entre la barre et le bord de l'écran auquel elle est attachée
 

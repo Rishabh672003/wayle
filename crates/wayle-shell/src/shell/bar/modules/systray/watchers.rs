@@ -7,6 +7,7 @@ use wayle_systray::SystemTrayService;
 use wayle_widgets::watch;
 
 use super::{SystrayCmd, SystrayModule};
+use crate::shell::helpers::rem::rem_changes;
 
 pub(super) fn spawn_watchers(
     sender: &ComponentSender<SystrayModule>,
@@ -21,9 +22,17 @@ pub(super) fn spawn_watchers(
     let items = systray.items.clone();
     let blacklist = systray_config.blacklist.clone();
     let overrides = systray_config.overrides.clone();
+    let priority = systray_config.priority.clone();
+    let reverse_order = systray_config.reverse_order.clone();
     watch!(
         sender,
-        [items.watch(), blacklist.watch(), overrides.watch()],
+        [
+            items.watch(),
+            blacklist.watch(),
+            overrides.watch(),
+            priority.watch(),
+            reverse_order.watch()
+        ],
         |out| {
             let _ = out.send(SystrayCmd::ItemsChanged(items.get()));
         }
@@ -64,13 +73,16 @@ pub(super) fn spawn_watchers(
     let icon_scale = systray_config.icon_scale.clone();
     let internal_padding = systray_config.internal_padding.clone();
     let bar_scale = bar_config.scale.clone();
+    let bar_icon_scale = bar_config.icon_scale.clone();
     watch!(
         sender,
         [
             item_gap.watch(),
             icon_scale.watch(),
             internal_padding.watch(),
-            bar_scale.watch()
+            bar_scale.watch(),
+            bar_icon_scale.watch(),
+            rem_changes()
         ],
         |out| {
             let _ = out.send(SystrayCmd::StylingChanged);

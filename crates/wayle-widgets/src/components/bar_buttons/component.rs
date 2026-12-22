@@ -13,7 +13,7 @@ use wayle_config::schemas::{
 };
 
 use super::{
-    helpers::setup_event_controllers,
+    helpers::{setup_event_controllers, single_line},
     types::{
         BarButtonBehavior, BarButtonClass, BarButtonColors, BarButtonOutput, BarButtonVariant,
         BarSettings,
@@ -181,7 +181,7 @@ impl Component for BarButton {
 
         let model = BarButton {
             icon: init.icon,
-            label: init.label,
+            label: single_line(init.label),
             tooltip: init.tooltip,
             size_frozen: false,
             pending_label: None,
@@ -231,6 +231,7 @@ impl Component for BarButton {
         match msg {
             BarButtonInput::SetIcon(icon) => self.icon = icon,
             BarButtonInput::SetLabel(label) => {
+                let label = single_line(label);
                 if self.size_frozen {
                     self.pending_label = Some(label);
                 } else if self.label != label {

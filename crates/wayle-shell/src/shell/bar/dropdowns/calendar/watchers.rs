@@ -4,6 +4,7 @@ use relm4::ComponentSender;
 use wayle_config::ConfigService;
 use wayle_widgets::watch;
 
+use crate::shell::helpers::rem::rem_changes;
 use super::{CalendarDropdown, helpers, messages::CalendarDropdownCmd};
 
 const TICK_INTERVAL: Duration = Duration::from_secs(1);
@@ -18,7 +19,7 @@ pub(super) fn spawn(sender: &ComponentSender<CalendarDropdown>, config: &Arc<Con
 fn spawn_scale_watcher(sender: &ComponentSender<CalendarDropdown>, config: &Arc<ConfigService>) {
     let scale = config.config().styling.scale.clone();
 
-    watch!(sender, [scale.watch()], |out| {
+    watch!(sender, [scale.watch(), rem_changes()], |out| {
         let _ = out.send(CalendarDropdownCmd::ScaleChanged(scale.get().value()));
     });
 }

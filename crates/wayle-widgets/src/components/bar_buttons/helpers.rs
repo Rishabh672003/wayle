@@ -8,6 +8,23 @@ use tracing::debug;
 
 use super::types::BarButtonOutput;
 
+/// Joins the lines of a label with single spaces. A bar label is one line,
+/// but text from other programs (for example a stream title) can contain
+/// line breaks.
+pub(super) fn single_line(label: String) -> String {
+    let is_break = |c: char| matches!(c, '\n' | '\r' | '\u{2028}' | '\u{2029}');
+    if !label.contains(is_break) {
+        return label;
+    }
+
+    label
+        .split(is_break)
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
 pub(super) fn attach_click_gesture(widget: &impl IsA<Widget>, sender: Sender<BarButtonOutput>) {
     let click = GestureClick::new();
     click.set_button(0);
@@ -67,4 +84,20 @@ pub(super) fn setup_event_controllers(
 ) {
     attach_click_gesture(widget, sender.clone());
     attach_scroll_controller(widget, sender, scroll_sensitivity);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::single_line;
+
+    #[test]
+    fn single_line_joins_lines_with_spaces() {
+        let title = String::from("tri - xQc gets upset \nAND it actually went well\r\n");
+        assert_eq!(single_line(title), "tri - xQc gets upset AND it actually went well");
+    }
+
+    #[test]
+    fn single_line_keeps_text_without_breaks() {
+        assert_eq!(single_line(String::from("  Artist - Song ")), "  Artist - Song ");
+    }
 }

@@ -7,26 +7,24 @@ use relm4::ComponentSender;
 use tokio::sync::mpsc;
 use wayle_config::{
     ConfigProperty, SubscribeChanges,
-    schemas::{
-        modules::NiriWorkspacesConfig,
-        styling::{ScaleFactor, ThemeProvider},
-    },
+    schemas::{bar::BarConfig, modules::NiriWorkspacesConfig, styling::ThemeProvider},
 };
 use wayle_niri::{Event, NiriService};
 use wayle_widgets::prelude::BarSettings;
 
 use super::{NiriWorkspaces, messages::NiriWorkspacesCmd};
+use crate::shell::helpers::rem::subscribe_rem_changes;
 
 pub(super) fn spawn_watchers(
     sender: &ComponentSender<NiriWorkspaces>,
     config: &NiriWorkspacesConfig,
     niri: Arc<NiriService>,
     theme_provider: ConfigProperty<ThemeProvider>,
-    bar_scale: ConfigProperty<ScaleFactor>,
+    bar: &BarConfig,
     settings: &BarSettings,
 ) {
     spawn_niri_events(sender, niri);
-    spawn_config_watcher(sender, config, theme_provider, bar_scale, settings);
+    spawn_config_watcher(sender, config, theme_provider, bar, settings);
 }
 
 fn spawn_niri_events(sender: &ComponentSender<NiriWorkspaces>, niri: Arc<NiriService>) {
@@ -74,14 +72,17 @@ fn spawn_config_watcher(
     sender: &ComponentSender<NiriWorkspaces>,
     config: &NiriWorkspacesConfig,
     theme_provider: ConfigProperty<ThemeProvider>,
-    bar_scale: ConfigProperty<ScaleFactor>,
+    bar: &BarConfig,
     settings: &BarSettings,
 ) {
     let (tx, rx) = mpsc::unbounded_channel();
 
     config.subscribe_changes(tx.clone());
     theme_provider.subscribe_changes(tx.clone());
-    bar_scale.subscribe_changes(tx.clone());
+    bar.scale.subscribe_changes(tx.clone());
+    bar.text_scale.subscribe_changes(tx.clone());
+    bar.icon_scale.subscribe_changes(tx.clone());
+    subscribe_rem_changes(tx.clone());
     settings.border_width.subscribe_changes(tx.clone());
     settings.border_location.subscribe_changes(tx.clone());
     settings.is_vertical.subscribe_changes(tx);

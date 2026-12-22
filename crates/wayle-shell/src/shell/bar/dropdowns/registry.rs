@@ -14,7 +14,10 @@ use wayle_config::{ClickAction, schemas::bar::Location};
 use wayle_hyprland::HyprlandService;
 use wayle_widgets::prelude::{BarButton, BarButtonInput};
 
-use crate::{process, shell::services::ShellServices};
+use crate::{
+    process,
+    shell::{helpers::rem::rem_to_px_rounded, services::ShellServices},
+};
 
 /// CSS class mirroring `:hover`, applied to an anchor when its dropdown closes
 /// while the pointer is still over it (GTK doesn't restore `:hover` after the
@@ -303,8 +306,6 @@ struct DropdownStyle {
     freeze_label: bool,
 }
 
-const REM_PX: f32 = 16.0;
-
 /// Pixel margins applied to dropdown containers.
 ///
 /// Values are rounded to whole pixels so popover content stays visually crisp.
@@ -323,8 +324,8 @@ impl DropdownMargins {
     const CONTENT_REM: f32 = 1.0;
 
     fn new(scale: f32, location: Location) -> Self {
-        let gap = Self::round(Self::GAP_REM, scale);
-        let content = Self::round(Self::CONTENT_REM, scale);
+        let gap = rem_to_px_rounded(Self::GAP_REM, scale);
+        let content = rem_to_px_rounded(Self::CONTENT_REM, scale);
 
         match location {
             Location::Top => Self {
@@ -352,10 +353,6 @@ impl DropdownMargins {
                 end: gap,
             },
         }
-    }
-
-    fn round(rem: f32, scale: f32) -> i32 {
-        (rem * REM_PX * scale).round() as i32
     }
 }
 
@@ -549,7 +546,8 @@ fn set_bar_keyboard_mode(popover: &gtk::Popover, mode: KeyboardMode) {
 fn dropdown_style(registry: &DropdownRegistry) -> DropdownStyle {
     let config = registry.services.config.config();
     let bar = &config.bar;
-    let scale = bar.scale.get().value();
+    // Margins wrap dropdown content, so they use the same scale as the content.
+    let scale = config.styling.scale.get().value();
     DropdownStyle {
         margins: DropdownMargins::new(scale, bar.location.get()),
         opacity: f64::from(bar.dropdown_opacity.get().value()) / 100.0,

@@ -3,6 +3,7 @@ mod factory;
 pub(crate) mod icons;
 mod methods;
 mod modules;
+pub(crate) mod sizing;
 mod styling;
 mod watchers;
 

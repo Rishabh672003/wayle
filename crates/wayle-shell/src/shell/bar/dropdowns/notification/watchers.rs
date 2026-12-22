@@ -6,6 +6,7 @@ use wayle_core::Property;
 use wayle_notification::{NotificationService, core::notification::Notification};
 use wayle_widgets::watch;
 
+use crate::shell::helpers::rem::rem_changes;
 use super::{NotificationDropdown, messages::NotificationDropdownCmd};
 
 const TIME_TICK_INTERVAL: Duration = Duration::from_secs(30);
@@ -88,7 +89,7 @@ fn spawn_scale_watcher(
 ) {
     let scale = config.config().styling.scale.clone();
 
-    watch!(sender, [scale.watch()], |out| {
+    watch!(sender, [scale.watch(), rem_changes()], |out| {
         let _ = out.send(NotificationDropdownCmd::ScaleChanged(scale.get().value()));
     });
 }

@@ -8,6 +8,12 @@ settings-bar-layout = Layout
 settings-bar-scale = Scale
     .description = Bar-specific scale multiplier for spacing, radius, and other elements
 
+settings-bar-text-scale = Text Scale
+    .description = Text size multiplier for all bar text. Applies on top of Scale
+
+settings-bar-icon-scale = Icon Scale
+    .description = Icon size multiplier for all bar icons. Applies on top of Scale
+
 settings-bar-inset-edge = Edge Inset
     .description = Gap between bar and its attached screen edge
 

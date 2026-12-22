@@ -67,14 +67,13 @@ impl Component for NiriWorkspaces {
         let config = init.config.config();
         let workspaces_config = &config.modules.niri_workspaces;
         let theme_provider = config.styling.theme_provider.clone();
-        let bar_scale = config.bar.scale.clone();
 
         watchers::spawn_watchers(
             &sender,
             workspaces_config,
             init.niri.clone(),
             theme_provider,
-            bar_scale,
+            &config.bar,
             &init.settings,
         );
 

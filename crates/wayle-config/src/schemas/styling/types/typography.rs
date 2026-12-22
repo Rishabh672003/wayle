@@ -1,42 +1,23 @@
 //! Typography styling types.
 //!
-//! Text size and font weight classes for consistent typography.
+//! Font weight classes and system text scaling mode.
 
-use schemars::JsonSchema;
-use serde::{Deserialize, Serialize};
 use wayle_derive::wayle_enum;
 
-/// Text size class for CSS-based typography.
+/// How Wayle sizes follow the system GTK font settings.
 ///
-/// Maps to CSS classes like `.text-xs`, `.text-sm`, etc.
-/// The actual font sizes are defined in SCSS tokens.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+/// GTK sets the size of one CSS `rem` from `gtk-font-name` and `gtk-xft-dpi`
+/// (the desktop text scaling factor). All Wayle sizes are based on `rem`.
+#[wayle_enum(default)]
 #[serde(rename_all = "lowercase")]
-pub enum TextSizeClass {
-    /// Extra small text (--text-xs token).
-    Xs,
-    /// Small text (--text-sm token).
-    Sm,
-    /// Medium text (--text-md token).
+pub enum SystemTextScaling {
+    /// Use the system font size and text scaling factor. One `rem` is the
+    /// system font size.
     #[default]
-    Md,
-    /// Large text (--text-lg token).
-    Lg,
-    /// Extra large text (--text-xl token).
-    Xl,
-}
-
-impl TextSizeClass {
-    /// CSS class for font sizing (e.g., `text-md`).
-    pub fn css_class(self) -> &'static str {
-        match self {
-            Self::Xs => "text-xs",
-            Self::Sm => "text-sm",
-            Self::Md => "text-md",
-            Self::Lg => "text-lg",
-            Self::Xl => "text-xl",
-        }
-    }
+    Follow,
+    /// Ignore the system settings. One `rem` is always 16px, so only the
+    /// Wayle scale options change sizes.
+    Ignore,
 }
 
 /// Font weight class for typography.

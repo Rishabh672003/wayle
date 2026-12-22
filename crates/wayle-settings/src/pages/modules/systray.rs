@@ -32,6 +32,8 @@ pub(crate) fn entry(config: &Config) -> LeafEntry {
                         spacing(&module.item_gap),
                         spacing(&module.internal_padding),
                         toml_editor(&module.blacklist, "blacklist", &config.styling.palette.bg),
+                        toml_editor(&module.priority, "priority", &config.styling.palette.bg),
+                        toggle(&module.reverse_order),
                         toml_editor(&module.overrides, "overrides", &config.styling.palette.bg),
                     ],
                 },

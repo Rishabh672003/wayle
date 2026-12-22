@@ -7,6 +7,7 @@ use wayle_config::ConfigService;
 use wayle_core::DeferredService;
 use wayle_widgets::{watch, watch_cancellable, watch_deferred};
 
+use crate::shell::helpers::rem::rem_changes;
 use super::{BluetoothDropdown, messages::BluetoothDropdownCmd};
 
 pub(super) fn spawn_config_watcher(
@@ -15,7 +16,7 @@ pub(super) fn spawn_config_watcher(
 ) {
     let scale = config.config().styling.scale.clone();
 
-    watch!(sender, [scale.watch()], |out| {
+    watch!(sender, [scale.watch(), rem_changes()], |out| {
         let _ = out.send(BluetoothDropdownCmd::ScaleChanged(scale.get().value()));
     });
 }

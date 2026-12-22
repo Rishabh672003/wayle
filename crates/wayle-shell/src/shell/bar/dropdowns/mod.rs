@@ -17,10 +17,12 @@ pub(crate) use self::{
         require_service,
     },
 };
-use crate::shell::services::ShellServices;
+use crate::shell::{helpers::rem::rem_factor, services::ShellServices};
 
+/// Scales a base px size (designed for a 16px `rem`) by `scale` and the real `rem` size,
+/// so the dropdown box grows with its `rem`-sized content.
 pub(crate) fn scaled_dimension(base: f32, scale: f32) -> i32 {
-    (base * scale).round() as i32
+    (base * scale * rem_factor()).round() as i32
 }
 
 macro_rules! register_dropdowns {

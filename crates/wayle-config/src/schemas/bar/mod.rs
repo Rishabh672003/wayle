@@ -46,6 +46,16 @@ pub struct BarConfig {
     #[default(ScaleFactor::new(1.0))]
     pub scale: ConfigProperty<ScaleFactor>,
 
+    /// Text size multiplier for all bar text (button labels, workspace labels). Applies on top of `scale`.
+    #[serde(rename = "text-scale")]
+    #[default(ScaleFactor::new(1.0))]
+    pub text_scale: ConfigProperty<ScaleFactor>,
+
+    /// Icon size multiplier for all bar icons (buttons, workspaces, systray). Applies on top of `scale`.
+    #[serde(rename = "icon-scale")]
+    #[default(ScaleFactor::new(1.0))]
+    pub icon_scale: ConfigProperty<ScaleFactor>,
+
     /// Gap between bar and its attached screen edge.
     ///
     /// - **Orientation**: Distance from top (horizontal bar) or left (vertical bar)

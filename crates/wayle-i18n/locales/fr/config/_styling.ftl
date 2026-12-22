@@ -5,6 +5,15 @@
 settings-styling-scale = Échelle
     .description = Multiplicateur d'échelle pour les menus déroulants, les fenêtres contextuelles et les dialogues
 
+settings-styling-text-scale = Échelle du texte
+    .description = Multiplicateur de taille du texte pour les menus déroulants, les fenêtres contextuelles et les dialogues. S'applique en plus de l'échelle
+
+settings-styling-icon-scale = Échelle des icônes
+    .description = Multiplicateur de taille des icônes pour les menus déroulants, les fenêtres contextuelles et les dialogues. S'applique en plus de l'échelle
+
+settings-styling-system-text-scaling = Mise à l'échelle du texte système
+    .description = Suivre la taille de police et le facteur de mise à l'échelle du texte du système, ou les ignorer
+
 settings-styling-rounding = Arrondis
     .description = Arrondi des coins pour les menus déroulants, les fenêtres contextuelles et les dialogues
 
@@ -156,6 +165,10 @@ enum-font-weight-class-normal = Normal
 enum-font-weight-class-medium = Moyen
 enum-font-weight-class-semibold = Semi-gras
 enum-font-weight-class-bold = Gras
+
+## SystemTextScaling variants
+enum-system-text-scaling-follow = Suivre le système
+enum-system-text-scaling-ignore = Ignorer le système
 
 ## Variantes de RoundingLevel
 enum-rounding-level-none = Aucun

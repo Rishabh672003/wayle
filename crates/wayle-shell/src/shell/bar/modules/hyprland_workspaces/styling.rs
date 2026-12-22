@@ -6,13 +6,10 @@ use wayle_widgets::{prelude::BarSettings, styling::resolve_color};
 
 use super::helpers::workspace_map_css_class;
 
-const REM_BASE: f32 = 16.0;
-const ICON_BASE_REM: f32 = 1.3;
-const LABEL_BASE_REM: f32 = 1.1;
-
-fn rem_to_px_rounded(rem: f32, scale: f32) -> i32 {
-    (rem * scale * REM_BASE).round() as i32
-}
+use crate::shell::{
+    bar::sizing::{LABEL_REM, MODULE_ICON_REM},
+    helpers::rem::rem_to_px_rounded,
+};
 
 pub(super) fn apply_styling(
     provider: &gtk::CssProvider,
@@ -35,8 +32,10 @@ pub(super) fn apply_styling(
     let label_scale = ws_config.label_size.get().value();
     let is_vertical = settings.is_vertical.get();
 
-    let icon_size_px = rem_to_px_rounded(ICON_BASE_REM * icon_scale, bar_scale);
-    let label_size_px = rem_to_px_rounded(LABEL_BASE_REM * label_scale, bar_scale);
+    let bar_icon_scale = bar_scale * config.bar.icon_scale.get().value();
+    let bar_text_scale = bar_scale * config.bar.text_scale.get().value();
+    let icon_size_px = rem_to_px_rounded(MODULE_ICON_REM * icon_scale, bar_icon_scale);
+    let label_size_px = rem_to_px_rounded(LABEL_REM * label_scale, bar_text_scale);
     let workspace_padding_px =
         rem_to_px_rounded(ws_config.workspace_padding.get().value(), bar_scale);
 

@@ -1,12 +1,14 @@
 use super::{DailyForecast, daily_item::DailyItem, helpers};
 use crate::{
     i18n::t,
-    shell::bar::modules::weather::helpers::{self as weather_helpers, convert_temp_unit},
+    shell::{
+        bar::modules::weather::helpers::{self as weather_helpers, convert_temp_unit},
+        helpers::rem::rem_px,
+    },
 };
 
 const MAX_DAYS: usize = 5;
 const BAR_WIDTH_REM: f32 = 4.0;
-const REM_BASE: f32 = 16.0;
 
 impl DailyForecast {
     pub(super) fn refresh(&mut self) {
@@ -27,7 +29,7 @@ impl DailyForecast {
         let (range_min, range_max) = helpers::temp_range(&temp_pairs);
 
         let scale = self.config.config().styling.scale.get().value();
-        let bar_width_px = (BAR_WIDTH_REM * scale * REM_BASE).round();
+        let bar_width_px = (BAR_WIDTH_REM * scale * rem_px()).round();
 
         let mut guard = self.items.guard();
         guard.clear();

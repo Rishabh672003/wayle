@@ -6,12 +6,7 @@ use gtk4::prelude::WidgetExt;
 use relm4::gtk;
 use wayle_config::ConfigService;
 
-const REM_BASE: f32 = 16.0;
-const BASE_ICON_SIZE: f32 = 1.25;
-
-fn rem_to_px_rounded(rem: f32, scale: f32) -> i32 {
-    (rem * scale * REM_BASE).round() as i32
-}
+use crate::shell::{bar::sizing::MODULE_ICON_REM, helpers::rem::rem_to_px_rounded};
 
 pub(super) fn init_css_provider(
     widget: &impl WidgetExt,
@@ -40,9 +35,10 @@ fn build_css(config_service: &Arc<ConfigService>) -> String {
 
     let bar_scale = bar_config.scale.get().value();
     let icon_scale = systray_config.icon_scale.get().value();
+    let bar_icon_scale = bar_scale * bar_config.icon_scale.get().value();
 
     let item_gap_px = rem_to_px_rounded(systray_config.item_gap.get().value(), bar_scale);
-    let icon_size_px = rem_to_px_rounded(BASE_ICON_SIZE * icon_scale, bar_scale);
+    let icon_size_px = rem_to_px_rounded(MODULE_ICON_REM * icon_scale, bar_icon_scale);
     let internal_padding_px =
         rem_to_px_rounded(systray_config.internal_padding.get().value(), bar_scale);
 

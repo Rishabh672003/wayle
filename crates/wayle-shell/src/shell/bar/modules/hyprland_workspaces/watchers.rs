@@ -5,27 +5,26 @@ use relm4::ComponentSender;
 use tracing::warn;
 use wayle_config::{
     ConfigProperty,
-    schemas::{
-        modules::HyprlandWorkspacesConfig,
-        styling::{ScaleFactor, ThemeProvider},
-    },
+    schemas::{bar::BarConfig, modules::HyprlandWorkspacesConfig, styling::ThemeProvider},
 };
 use wayle_hyprland::{HyprlandEvent, HyprlandService};
 use wayle_widgets::{prelude::BarSettings, watch};
 
 use super::{HyprlandWorkspaces, filtering::ActiveWorkspace};
-use crate::shell::bar::modules::hyprland_workspaces::messages::WorkspacesCmd;
+use crate::shell::{
+    bar::modules::hyprland_workspaces::messages::WorkspacesCmd, helpers::rem::rem_changes,
+};
 
 pub(super) fn spawn_watchers(
     sender: &ComponentSender<HyprlandWorkspaces>,
     config: &HyprlandWorkspacesConfig,
     hyprland: &Option<Arc<HyprlandService>>,
     theme_provider: ConfigProperty<ThemeProvider>,
-    bar_scale: ConfigProperty<ScaleFactor>,
+    bar: &BarConfig,
     settings: &BarSettings,
 ) {
     spawn_hyprland_watchers(sender, hyprland);
-    spawn_config_watchers(sender, config, theme_provider, bar_scale, settings);
+    spawn_config_watchers(sender, config, theme_provider, bar, settings);
 }
 
 fn spawn_hyprland_watchers(
@@ -148,7 +147,7 @@ fn spawn_config_watchers(
     sender: &ComponentSender<HyprlandWorkspaces>,
     config: &HyprlandWorkspacesConfig,
     theme_provider: ConfigProperty<ThemeProvider>,
-    bar_scale: ConfigProperty<ScaleFactor>,
+    bar: &BarConfig,
     settings: &BarSettings,
 ) {
     let min_count = config.min_workspace_count.clone();
@@ -211,7 +210,10 @@ fn spawn_config_watchers(
             workspace_map.watch(),
             app_icon_map.watch(),
             theme_provider.watch(),
-            bar_scale.watch(),
+            bar.scale.watch(),
+            bar.text_scale.watch(),
+            bar.icon_scale.watch(),
+            rem_changes(),
             border_width.watch(),
             border_location.watch(),
             is_vertical.watch()

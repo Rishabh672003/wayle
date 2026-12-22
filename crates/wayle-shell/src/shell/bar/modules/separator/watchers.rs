@@ -5,6 +5,7 @@ use wayle_config::{ConfigProperty, ConfigService};
 use wayle_widgets::watch;
 
 use super::{SeparatorCmd, SeparatorModule};
+use crate::shell::helpers::rem::rem_changes;
 
 /// Spawns watchers for separator config and orientation changes.
 pub(super) fn spawn_watchers(
@@ -30,7 +31,8 @@ pub(super) fn spawn_watchers(
             length.watch(),
             color.watch(),
             scale.watch(),
-            theme.watch()
+            theme.watch(),
+            rem_changes()
         ],
         |out| {
             let _ = out.send(SeparatorCmd::StylingChanged);

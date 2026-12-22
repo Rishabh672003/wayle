@@ -12,6 +12,7 @@ use crate::shell::bar::modules::hyprland_workspaces::helpers::{
     mapped_workspace_style, resolve_workspace_icons, workspace_id_css_class,
     workspace_map_css_class, workspace_name_css_class,
 };
+use crate::shell::helpers::rem::rem_to_px_rounded;
 
 const WORKSPACE_LABEL_CSS: &str = "workspace-label";
 const WORKSPACE_CUSTOM_ICON_CSS: &str = "workspace-custom-icon";
@@ -305,7 +306,7 @@ pub(crate) fn build_button_init(
         Vec::new()
     };
 
-    let icon_gap_px = (config.icon_gap.get().value() * 16.0).round() as i32;
+    let icon_gap_px = rem_to_px_rounded(config.icon_gap.get().value(), 1.0);
 
     WorkspaceButtonInit {
         id: ctx.id,

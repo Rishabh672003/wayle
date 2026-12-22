@@ -8,26 +8,24 @@ use relm4::ComponentSender;
 use tokio::sync::mpsc;
 use wayle_config::{
     ConfigProperty, SubscribeChanges,
-    schemas::{
-        modules::MangoWorkspacesConfig,
-        styling::{ScaleFactor, ThemeProvider},
-    },
+    schemas::{bar::BarConfig, modules::MangoWorkspacesConfig, styling::ThemeProvider},
 };
 use wayle_mango::MangoService;
 use wayle_widgets::prelude::BarSettings;
 
 use super::{MangoWorkspaces, messages::MangoWorkspacesCmd};
+use crate::shell::helpers::rem::subscribe_rem_changes;
 
 pub(super) fn spawn_watchers(
     sender: &ComponentSender<MangoWorkspaces>,
     config: &MangoWorkspacesConfig,
     mango: Arc<MangoService>,
     theme_provider: ConfigProperty<ThemeProvider>,
-    bar_scale: ConfigProperty<ScaleFactor>,
+    bar: &BarConfig,
     settings: &BarSettings,
 ) {
     spawn_service_watcher(sender, mango);
-    spawn_config_watcher(sender, config, theme_provider, bar_scale, settings);
+    spawn_config_watcher(sender, config, theme_provider, bar, settings);
 }
 
 fn spawn_service_watcher(sender: &ComponentSender<MangoWorkspaces>, mango: Arc<MangoService>) {
@@ -67,14 +65,17 @@ fn spawn_config_watcher(
     sender: &ComponentSender<MangoWorkspaces>,
     config: &MangoWorkspacesConfig,
     theme_provider: ConfigProperty<ThemeProvider>,
-    bar_scale: ConfigProperty<ScaleFactor>,
+    bar: &BarConfig,
     settings: &BarSettings,
 ) {
     let (tx, rx) = mpsc::unbounded_channel();
 
     config.subscribe_changes(tx.clone());
     theme_provider.subscribe_changes(tx.clone());
-    bar_scale.subscribe_changes(tx.clone());
+    bar.scale.subscribe_changes(tx.clone());
+    bar.text_scale.subscribe_changes(tx.clone());
+    bar.icon_scale.subscribe_changes(tx.clone());
+    subscribe_rem_changes(tx.clone());
     settings.border_width.subscribe_changes(tx.clone());
     settings.border_location.subscribe_changes(tx.clone());
     settings.is_vertical.subscribe_changes(tx);

@@ -21,9 +21,10 @@ use super::{
     button::{AppIconInit, MangoTagButtonInit},
     helpers,
 };
-use crate::{process, shell::bar::dropdowns};
-
-const REM_BASE_PX: f32 = 16.0;
+use crate::{
+    process,
+    shell::{bar::dropdowns, helpers::rem::rem_to_px_rounded},
+};
 
 struct TagLayout {
     display_mode: DisplayMode,
@@ -79,7 +80,7 @@ impl MangoWorkspaces {
             app_icons_dedupe: tags_config.app_icons_dedupe.get(),
             app_icons_fallback: tags_config.app_icons_fallback.get(),
             app_icons_empty: tags_config.app_icons_empty.get(),
-            icon_gap_px: (tags_config.icon_gap.get().value() * REM_BASE_PX).round() as i32,
+            icon_gap_px: rem_to_px_rounded(tags_config.icon_gap.get().value(), 1.0),
             app_icon_map: tags_config.app_icon_map.get(),
             tag_map: tags_config.tag_map.get(),
             blink_on: self.blink_on,

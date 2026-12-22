@@ -66,14 +66,13 @@ impl Component for MangoWorkspaces {
         let config = init.config.config();
         let tags_config = &config.modules.mango_workspaces;
         let theme_provider = config.styling.theme_provider.clone();
-        let bar_scale = config.bar.scale.clone();
 
         watchers::spawn_watchers(
             &sender,
             tags_config,
             init.mango.clone(),
             theme_provider,
-            bar_scale,
+            &config.bar,
             &init.settings,
         );
 

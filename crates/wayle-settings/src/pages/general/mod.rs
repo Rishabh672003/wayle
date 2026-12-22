@@ -27,7 +27,13 @@ pub(crate) fn entry(config: &Config) -> LeafEntry {
                 },
                 SectionSpec {
                     title_key: "settings-section-scale-rounding",
-                    items: vec![scale(&styling.scale), enum_select(&styling.rounding)],
+                    items: vec![
+                        scale(&styling.scale),
+                        scale(&styling.text_scale),
+                        scale(&styling.icon_scale),
+                        enum_select(&styling.system_text_scaling),
+                        enum_select(&styling.rounding),
+                    ],
                 },
                 SectionSpec {
                     title_key: "settings-section-display",

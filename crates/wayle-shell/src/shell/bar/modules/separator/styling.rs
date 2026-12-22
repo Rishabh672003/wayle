@@ -7,11 +7,7 @@ use relm4::gtk;
 use wayle_config::{ConfigService, schemas::styling::ThemeProvider};
 use wayle_widgets::styling::resolve_color;
 
-const REM_BASE: f32 = 16.0;
-
-fn rem_to_px_rounded(rem: f32, scale: f32) -> i32 {
-    (rem * scale * REM_BASE).round() as i32
-}
+use crate::shell::helpers::rem::rem_to_px_rounded;
 
 pub(super) fn init_css_provider(widget: &impl WidgetExt, provider: &gtk::CssProvider) {
     #[allow(deprecated)]

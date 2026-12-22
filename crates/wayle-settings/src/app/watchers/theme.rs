@@ -14,6 +14,8 @@ pub(crate) fn spawn(sender: &ComponentSender<SettingsApp>, config_service: &Arc<
     let config = config_service.config();
 
     watch_property(sender, config.styling.scale.watch());
+    watch_property(sender, config.styling.text_scale.watch());
+    watch_property(sender, config.styling.icon_scale.watch());
     watch_property(sender, config.styling.rounding.watch());
     watch_property(sender, config.general.font_sans.watch());
 

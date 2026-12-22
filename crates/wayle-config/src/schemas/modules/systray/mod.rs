@@ -36,6 +36,24 @@ pub struct SystrayConfig {
     #[default(Vec::new())]
     pub blacklist: ConfigProperty<Vec<String>>,
 
+    /// Glob patterns that set a fixed order for tray items.
+    ///
+    /// Matches against item ID or title. An item that matches an earlier
+    /// pattern comes first. Items that match no pattern come after, in the
+    /// order they appeared.
+    /// Example: `["qBittorrent", "kcd-indicator", "*discord*"]`
+    #[default(Vec::new())]
+    pub priority: ConfigProperty<Vec<String>>,
+
+    /// Lay out tray items from the end of the container to the start.
+    ///
+    /// The first item is at the right edge (bottom edge for vertical bars),
+    /// and a new item appears at the left edge (top edge), so the other
+    /// items do not move.
+    #[serde(rename = "reverse-order")]
+    #[default(false)]
+    pub reverse_order: ConfigProperty<bool>,
+
     /// Custom icon and color overrides.
     ///
     /// First matching override wins. Supports glob patterns.

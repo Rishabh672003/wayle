@@ -27,9 +27,10 @@ use super::{
     filtering::{self, FilterContext, WorkspaceSnapshot},
     helpers,
 };
-use crate::{process, shell::bar::dropdowns};
-
-const REM_BASE_PX: f32 = 16.0;
+use crate::{
+    process,
+    shell::{bar::dropdowns, helpers::rem::rem_to_px_rounded},
+};
 
 impl NiriWorkspaces {
     pub(super) fn bar_monitor(&self) -> Option<&str> {
@@ -90,7 +91,7 @@ impl NiriWorkspaces {
             is_vertical: self.is_vertical(),
             app_icons_show: ws_config.app_icons_show.get(),
             divider: ws_config.divider.get(),
-            icon_gap_px: (ws_config.icon_gap.get().value() * REM_BASE_PX).round() as i32,
+            icon_gap_px: rem_to_px_rounded(ws_config.icon_gap.get().value(), 1.0),
             empty_icon: ws_config.app_icons_empty.get(),
             app_icons_dedupe: ws_config.app_icons_dedupe.get(),
             app_icons_fallback: ws_config.app_icons_fallback.get(),

@@ -5,6 +5,7 @@ use wayle_config::ConfigService;
 use wayle_weather::{WeatherService, WeatherStatus};
 use wayle_widgets::watch;
 
+use crate::shell::helpers::rem::rem_changes;
 use super::{
     WeatherDropdown,
     messages::{WeatherDropdownCmd, WeatherPage},
@@ -22,7 +23,7 @@ pub(super) fn spawn(
 fn spawn_scale_watcher(sender: &ComponentSender<WeatherDropdown>, config: &Arc<ConfigService>) {
     let scale = config.config().styling.scale.clone();
 
-    watch!(sender, [scale.watch()], |out| {
+    watch!(sender, [scale.watch(), rem_changes()], |out| {
         let _ = out.send(WeatherDropdownCmd::ScaleChanged(scale.get().value()));
     });
 }

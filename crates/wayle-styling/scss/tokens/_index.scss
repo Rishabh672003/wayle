@@ -36,10 +36,8 @@ $base-radius-md: 0.625rem;
 $base-radius-lg: 0.875rem;
 $base-radius-xl: 1.125rem;
 
-$base-btn-icon-size: 1.6rem;
-$base-btn-label-size: 1.04rem;
-$base-btn-padding: 0.5rem;
-$base-btn-gap: 0.5rem;
+// Bar button, workspace and systray sizes are not set here. Rust sets them as
+// whole px on `.bar` (see wayle-shell `shell/bar/sizing.rs`), so icons stay sharp.
 
 :root {
     // Backgrounds
@@ -99,15 +97,16 @@ $base-btn-gap: 0.5rem;
     --space-lg: calc(#{$base-space-lg} * var(--global-scale));
     --space-xl: calc(#{$base-space-xl} * var(--global-scale));
 
-    // Typography (global scale)
-    --text-xs: calc(#{$base-text-xs} * var(--global-scale));
-    --text-sm: calc(#{$base-text-sm} * var(--global-scale));
-    --text-base: calc(#{$base-text-base} * var(--global-scale));
-    --text-md: calc(#{$base-text-md} * var(--global-scale));
-    --text-lg: calc(#{$base-text-lg} * var(--global-scale));
-    --text-xl: calc(#{$base-text-xl} * var(--global-scale));
-    --text-2xl: calc(#{$base-text-2xl} * var(--global-scale));
-    --text-3xl: calc(#{$base-text-3xl} * var(--global-scale));
+    // Typography (global scale * global text scale)
+    --_text-scale: calc(var(--global-scale) * var(--global-text-scale));
+    --text-xs: calc(#{$base-text-xs} * var(--_text-scale));
+    --text-sm: calc(#{$base-text-sm} * var(--_text-scale));
+    --text-base: calc(#{$base-text-base} * var(--_text-scale));
+    --text-md: calc(#{$base-text-md} * var(--_text-scale));
+    --text-lg: calc(#{$base-text-lg} * var(--_text-scale));
+    --text-xl: calc(#{$base-text-xl} * var(--_text-scale));
+    --text-2xl: calc(#{$base-text-2xl} * var(--_text-scale));
+    --text-3xl: calc(#{$base-text-3xl} * var(--_text-scale));
 
     --weight-normal: 400;
     --weight-medium: 500;
@@ -161,36 +160,22 @@ $base-btn-gap: 0.5rem;
     --duration-normal: 250ms;
     --duration-slow: 350ms;
 
-    // Icons (global scale)
-    --icon-xs: calc(#{$base-icon-xs} * var(--global-scale));
-    --icon-sm: calc(#{$base-icon-sm} * var(--global-scale));
-    --icon-md: calc(#{$base-icon-md} * var(--global-scale));
-    --icon-lg: calc(#{$base-icon-lg} * var(--global-scale));
-    --icon-xl: calc(#{$base-icon-xl} * var(--global-scale));
-    --icon-2xl: calc(#{$base-icon-2xl} * var(--global-scale));
-    --icon-3xl: calc(#{$base-icon-3xl} * var(--global-scale));
-    --icon-4xl: calc(#{$base-icon-4xl} * var(--global-scale));
-    --icon-6xl: calc(#{$base-icon-6xl} * var(--global-scale));
+    // Icons (global scale * global icon scale)
+    --_icon-scale: calc(var(--global-scale) * var(--global-icon-scale));
+    --icon-xs: calc(#{$base-icon-xs} * var(--_icon-scale));
+    --icon-sm: calc(#{$base-icon-sm} * var(--_icon-scale));
+    --icon-md: calc(#{$base-icon-md} * var(--_icon-scale));
+    --icon-lg: calc(#{$base-icon-lg} * var(--_icon-scale));
+    --icon-xl: calc(#{$base-icon-xl} * var(--_icon-scale));
+    --icon-2xl: calc(#{$base-icon-2xl} * var(--_icon-scale));
+    --icon-3xl: calc(#{$base-icon-3xl} * var(--_icon-scale));
+    --icon-4xl: calc(#{$base-icon-4xl} * var(--_icon-scale));
+    --icon-6xl: calc(#{$base-icon-6xl} * var(--_icon-scale));
 
     // Bar button global properties
     // Per-button colors are set via inline CSS in the BarButton component.
     --bar-btn-opacity: 1;
     --bar-btn-border: none;
-
-    // Bar button sizing (bar-scale * individual fine-tuning)
-    --bar-btn-icon-size: calc(
-        #{$base-btn-icon-size} * var(--bar-scale) * var(--bar-btn-icon-scale)
-    );
-    --bar-btn-icon-padding: calc(
-        #{$base-btn-padding} * var(--bar-scale) * var(--bar-btn-icon-padding-scale)
-    );
-    --bar-btn-label-size: calc(
-        #{$base-btn-label-size} * var(--bar-scale) * var(--bar-btn-label-scale)
-    );
-    --bar-btn-label-padding: calc(
-        #{$base-btn-padding} * var(--bar-scale) * var(--bar-btn-label-padding-scale)
-    );
-    --bar-btn-gap: calc(#{$base-btn-gap} * var(--bar-scale) * var(--bar-btn-gap-scale));
 
     // Bar-specific spacing (bar scale)
     --bar-space-xs: calc(#{$base-space-xs} * var(--bar-scale));
@@ -198,21 +183,6 @@ $base-btn-gap: 0.5rem;
     --bar-space-md: calc(#{$base-space-md} * var(--bar-scale));
     --bar-space-lg: calc(#{$base-space-lg} * var(--bar-scale));
     --bar-space-xl: calc(#{$base-space-xl} * var(--bar-scale));
-
-    // Bar-specific typography (bar scale)
-    --bar-text-xs: calc(#{$base-text-xs} * var(--bar-scale));
-    --bar-text-sm: calc(#{$base-text-sm} * var(--bar-scale));
-    --bar-text-base: calc(#{$base-text-base} * var(--bar-scale));
-    --bar-text-md: calc(#{$base-text-md} * var(--bar-scale));
-    --bar-text-lg: calc(#{$base-text-lg} * var(--bar-scale));
-    --bar-text-xl: calc(#{$base-text-xl} * var(--bar-scale));
-
-    // Bar-specific icons (bar scale)
-    --bar-icon-xs: calc(#{$base-icon-xs} * var(--bar-scale));
-    --bar-icon-sm: calc(#{$base-icon-sm} * var(--bar-scale));
-    --bar-icon-md: calc(#{$base-icon-md} * var(--bar-scale));
-    --bar-icon-lg: calc(#{$base-icon-lg} * var(--bar-scale));
-    --bar-icon-xl: calc(#{$base-icon-xl} * var(--bar-scale));
 
     // Bar-specific radius (bar scale)
     --bar-radius-sm: calc(#{$base-radius-sm} * var(--bar-scale));

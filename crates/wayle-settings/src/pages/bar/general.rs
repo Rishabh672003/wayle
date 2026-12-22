@@ -34,6 +34,8 @@ pub(crate) fn entry(config: &Config) -> LeafEntry {
                         toggle(&bar.exclusive),
                         enum_select(&bar.layer),
                         scale(&bar.scale),
+                        scale(&bar.text_scale),
+                        scale(&bar.icon_scale),
                         bar_layout(&bar.layout, &config.modules.custom),
                     ],
                 },

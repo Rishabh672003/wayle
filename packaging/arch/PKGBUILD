@@ -1,11 +1,11 @@
 # Maintainer: local build
 # Prebuilt, locally-compiled `wayle` binary (patched with battery OSD events).
-# Reuses every other file from the currently installed wayle-bin package and
-# swaps in the local `wayle` binary, so it is a complete drop-in replacement
-# and needs no recompilation of wayle-settings or completion regeneration.
+# Reuses every other file from the currently installed wayle package and
+# swaps in the local `wayle` and `wayle-settings` binaries, so it is a complete
+# drop-in replacement and needs no completion regeneration.
 pkgname=wayle-local
 pkgver=0.7.0
-pkgrel=1
+pkgrel=3
 pkgdesc="Wayland shell (locally-built wayle binary with battery OSD events)"
 arch=('x86_64')
 url="https://wayle.app/"
@@ -18,18 +18,28 @@ depends=('hicolor-icon-theme')
 optdepends=('pipewire-pulseaudio' 'wireplumber' 'networkmanager' 'bluez'
             'upower' 'power-profiles-daemon')
 options=('!strip')  # binary is already built without debuginfo
-source=('wayle')
-sha256sums=('SKIP')
+source=('wayle' 'wayle-settings')
+sha256sums=('SKIP' 'SKIP')
 
 package() {
+    # After the first install, wayle-local replaces wayle-bin, so copy from
+    # whichever of the two is installed.
     local _srcpkg=wayle-bin
+    pacman -Qq wayle-bin &>/dev/null || _srcpkg=wayle-local
 
-    # Copy every regular file the installed wayle-bin owns, preserving mode.
+    local _files
+    _files="$(pacman -Ql "$_srcpkg")" || {
+        echo "error: neither wayle-bin nor wayle-local is installed" >&2
+        return 1
+    }
+
+    # Copy every regular file the installed package owns, preserving mode.
     while read -r _pkg _path; do
         [ -f "$_path" ] || continue
         install -Dm"$(stat -c%a "$_path")" "$_path" "$pkgdir$_path"
-    done < <(pacman -Ql "$_srcpkg")
+    done <<< "$_files"
 
-    # Overwrite the shell binary with our patched build.
+    # Overwrite the shell and settings binaries with our builds.
     install -Dm755 "$srcdir/wayle" "$pkgdir/usr/bin/wayle"
+    install -Dm755 "$srcdir/wayle-settings" "$pkgdir/usr/bin/wayle-settings"
 }

@@ -14,6 +14,12 @@ settings-modules-systray-internal-padding = End Padding
 settings-modules-systray-blacklist = Blacklist
     .description = Glob patterns for tray items to hide
 
+settings-modules-systray-priority = Priority
+    .description = Glob patterns that set a fixed order for tray items
+
+settings-modules-systray-reverse-order = Reverse Order
+    .description = Lay out items from right to left, so new items appear at the left
+
 settings-modules-systray-overrides = Overrides
     .description = Custom icon and color overrides for tray items
 

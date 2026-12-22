@@ -6,20 +6,18 @@ use relm4::{ComponentSender, gtk};
 use tokio::sync::mpsc;
 use wayle_config::{
     SubscribeChanges,
-    schemas::{bar::BorderLocation, styling::ThemeProvider},
+    schemas::{
+        bar::{BarConfig, BorderLocation},
+        styling::ThemeProvider,
+    },
 };
 use wayle_widgets::styling::{InlineStyling, resolve_color};
 
-use super::{Bar, BarCmd};
-
-const REM_BASE: f32 = 16.0;
-
-/// GTK4 rendering is being weird. Ends up making icons blurry when icons are not
-/// perfectly within the pixel boundary. So we make sure that they are with this
-/// little workaround.
-fn rem_to_px_rounded(rem: f32, scale: f32) -> i32 {
-    (rem * scale * REM_BASE).round() as i32
-}
+use super::{
+    Bar, BarCmd,
+    sizing::{BUTTON_GAP_REM, BUTTON_ICON_REM, BUTTON_PADDING_REM, LABEL_REM},
+};
+use crate::shell::helpers::rem::{rem_to_px_rounded, subscribe_rem_changes};
 
 impl InlineStyling for Bar {
     type Sender = ComponentSender<Bar>;
@@ -35,7 +33,15 @@ impl InlineStyling for Bar {
 
         let (tx, mut rx) = mpsc::unbounded_channel();
 
+        subscribe_rem_changes(tx.clone());
         bar.scale.subscribe_changes(tx.clone());
+        bar.text_scale.subscribe_changes(tx.clone());
+        bar.icon_scale.subscribe_changes(tx.clone());
+        bar.button_icon_size.subscribe_changes(tx.clone());
+        bar.button_icon_padding.subscribe_changes(tx.clone());
+        bar.button_label_size.subscribe_changes(tx.clone());
+        bar.button_label_padding.subscribe_changes(tx.clone());
+        bar.button_gap.subscribe_changes(tx.clone());
         bar.inset_edge.subscribe_changes(tx.clone());
         bar.inset_ends.subscribe_changes(tx.clone());
         bar.padding.subscribe_changes(tx.clone());
@@ -111,6 +117,7 @@ impl InlineStyling for Bar {
         };
 
         let scale = bar.scale.get().value();
+        let button_sizes = button_size_css(bar);
         let inset_edge_px = rem_to_px_rounded(bar.inset_edge.get().value(), scale);
         let inset_ends_px = rem_to_px_rounded(bar.inset_ends.get().value(), scale);
         let padding_px = rem_to_px_rounded(bar.padding.get().value(), scale);
@@ -164,6 +171,7 @@ impl InlineStyling for Bar {
             --bar-button-opacity: {button_opacity}; \
             --bar-button-bg-opacity: {button_bg_opacity}%; \
             --bar-btn-label-weight: var({label_weight}); \
+            {button_sizes} \
             --bar-group-module-gap-px: {group_module_gap_px}; \
             --bar-group-padding-px: {group_padding_px}; \
             --bar-group-bg: {group_bg}; \
@@ -178,4 +186,27 @@ impl InlineStyling for Bar {
             }}"
         )
     }
+}
+
+/// Bar button icon, label, padding and gap sizes as whole-px CSS variables.
+fn button_size_css(bar: &BarConfig) -> String {
+    let scale = bar.scale.get().value();
+    let text_scale = scale * bar.text_scale.get().value();
+    let icon_scale = scale * bar.icon_scale.get().value();
+
+    let icon_size = rem_to_px_rounded(BUTTON_ICON_REM * bar.button_icon_size.get().value(), icon_scale);
+    let label_size = rem_to_px_rounded(LABEL_REM * bar.button_label_size.get().value(), text_scale);
+    let icon_padding =
+        rem_to_px_rounded(BUTTON_PADDING_REM * bar.button_icon_padding.get().value(), scale);
+    let label_padding =
+        rem_to_px_rounded(BUTTON_PADDING_REM * bar.button_label_padding.get().value(), scale);
+    let gap = rem_to_px_rounded(BUTTON_GAP_REM * bar.button_gap.get().value(), scale);
+
+    format!(
+        "--bar-btn-icon-size: {icon_size}px; \
+        --bar-btn-label-size: {label_size}px; \
+        --bar-btn-icon-padding: {icon_padding}px; \
+        --bar-btn-label-padding: {label_padding}px; \
+        --bar-btn-gap: {gap}px;"
+    )
 }

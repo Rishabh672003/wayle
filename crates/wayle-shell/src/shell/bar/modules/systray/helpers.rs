@@ -15,6 +15,17 @@ pub(crate) fn is_blacklisted(item: &TrayItem, config: &SystrayConfig) -> bool {
     })
 }
 
+/// Index of the first `priority` pattern that matches the item ID or title.
+/// Items that match no pattern get `priority.len()`, so they come last.
+pub(crate) fn priority_rank(id: &str, title: &str, priority: &[String]) -> usize {
+    priority
+        .iter()
+        .position(|pattern| {
+            Pattern::new(pattern).is_ok_and(|glob| glob.matches(id) || glob.matches(title))
+        })
+        .unwrap_or(priority.len())
+}
+
 pub(crate) fn find_override<'a>(
     item: &TrayItem,
     overrides: &'a [TrayItemOverride],
@@ -47,6 +58,21 @@ mod tests {
         assert!(pattern.matches("discord"));
         assert!(pattern.matches("com.discord.Discord"));
         assert!(pattern.matches("discord-canary"));
+    }
+
+    #[test]
+    fn priority_rank_follows_pattern_order() {
+        let priority = vec![
+            String::from("qBittorrent"),
+            String::from("kcd-indicator"),
+            String::from("*discord*"),
+        ];
+
+        assert_eq!(priority_rank("qBittorrent", "", &priority), 0);
+        assert_eq!(priority_rank("kcd-indicator", "KDE Connect", &priority), 1);
+        assert_eq!(priority_rank("discord_status_icon_1", "", &priority), 2);
+        assert_eq!(priority_rank("limusic", "Limusic", &priority), 3);
+        assert_eq!(priority_rank("x", "discord", &priority), 2);
     }
 
     #[test]
