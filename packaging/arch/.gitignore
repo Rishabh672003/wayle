@@ -1,4 +1,5 @@
 pkg/
 src/
 wayle
+wayle-settings
 *.pkg.tar.zst
