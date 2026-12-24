@@ -63,6 +63,7 @@ impl FactoryComponent for NotificationItem {
                             add_css_class: "notification-dropdown-item-title",
                             set_hexpand: true,
                             set_halign: gtk::Align::Start,
+                            set_xalign: 0.0,
                             set_ellipsize: gtk::pango::EllipsizeMode::End,
                             set_use_markup: true,
                             set_wrap: true,
@@ -88,6 +89,7 @@ impl FactoryComponent for NotificationItem {
                     gtk::Label {
                         add_css_class: "notification-dropdown-item-body",
                         set_halign: gtk::Align::Start,
+                        set_xalign: 0.0,
                         set_use_markup: true,
                         set_ellipsize: gtk::pango::EllipsizeMode::End,
                         set_lines: 2,
