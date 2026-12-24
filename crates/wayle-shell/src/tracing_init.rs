@@ -1,10 +1,13 @@
 use std::{env, error::Error, io, mem};
 
+use tracing_appender::non_blocking::NonBlockingBuilder;
 use tracing_subscriber::{EnvFilter, Layer, fmt, layer::SubscriberExt, util::SubscriberInitExt};
 use wayle_config::infrastructure::paths::ConfigPaths;
 
 pub(crate) fn init() -> Result<(), Box<dyn Error>> {
     const DAYS_TO_KEEP: usize = 7;
+    // The queue is allocated at startup. The default of 128,000 lines uses 4 MB.
+    const LOG_QUEUE_LINES: usize = 1024;
 
     let console_filter =
         EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("warn"));
@@ -20,7 +23,9 @@ pub(crate) fn init() -> Result<(), Box<dyn Error>> {
         .filename_prefix("wayle-shell")
         .filename_suffix("log")
         .build(&log_dir)?;
-    let (non_blocking, _guard) = tracing_appender::non_blocking(file_appender);
+    let (non_blocking, _guard) = NonBlockingBuilder::default()
+        .buffered_lines_limit(LOG_QUEUE_LINES)
+        .finish(file_appender);
 
     let format = env::var("WAYLE_LOG_FORMAT").unwrap_or_else(|_| String::from("pretty"));
 

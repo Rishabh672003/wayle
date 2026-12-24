@@ -27,8 +27,6 @@ pub(crate) fn scaled_dimension(base: f32, scale: f32) -> i32 {
 
 macro_rules! register_dropdowns {
     ($($name:literal => $factory:ty),+ $(,)?) => {
-        pub(crate) const DROPDOWN_NAMES: &[&str] = &[$($name),+];
-
         pub(crate) fn create(
             name: &str,
             services: &ShellServices,

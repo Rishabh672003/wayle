@@ -5,7 +5,7 @@
 # drop-in replacement and needs no completion regeneration.
 pkgname=wayle-local
 pkgver=0.7.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Wayland shell (locally-built wayle binary with battery OSD events)"
 arch=('x86_64')
 url="https://wayle.app/"

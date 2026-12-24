@@ -32,9 +32,10 @@ use shell::{Shell, ShellInit};
 pub fn run() -> Result<(), Box<dyn Error>> {
     if env::var_os("GSK_RENDERER").is_none() {
         #[allow(unsafe_code)]
+        // Cairo uses about half the private memory of GL, because it does not load the GPU driver.
         // SAFETY: single-threaded, called before any runtime or GTK init
         unsafe {
-            env::set_var("GSK_RENDERER", "gl");
+            env::set_var("GSK_RENDERER", "cairo");
         }
     }
 
